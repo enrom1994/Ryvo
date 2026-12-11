@@ -1,4 +1,5 @@
-// Afrikaans — DRAFT: UI only, needs review by a first-language speaker.
+// Afrikaans — DRAFT: UI and content, needs review by a first-language speaker.
+import { rules, questions, numbers, sequences } from './af-content.js';
 export default {
   ui: {
     back: 'Terug', tagline: 'Slaag jou K53. Onthou elke reël.', streak: '{n}-dag-reeks',
@@ -43,5 +44,5 @@ export default {
     rules: { name: 'Padreëls', short: 'Reëls' }, signs: { name: 'Tekens en merke', short: 'Tekens' },
     controls: { name: 'Voertuigkontroles', short: 'Kontroles' }, driving: { name: 'K53-bestuurstoets', short: 'Bestuur' }
   },
-  rules: {}, questions: {}, numbers: {}, sequences: {}
+  rules: rules, questions: questions, numbers: numbers, sequences: sequences
 };

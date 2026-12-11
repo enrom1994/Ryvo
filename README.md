@@ -10,7 +10,7 @@ Every rule comes with a memory hook, a picture-it story and the test trap people
 | Questions | 137, spaced repetition (Leitner boxes) |
 | Mock test | 28 rules / 28 signs / 8 controls, per-section pass marks, timer |
 | Games | Number match (21 number facts), Steps in order (6 K53 routines) |
-| Languages | English, Afrikaans, isiZulu, isiXhosa, Sepedi — **UI only, draft** (see below) |
+| Languages | English · Afrikaans (UI + all content, draft) · isiZulu, isiXhosa, Sepedi (UI only, draft) |
 
 No build step. Plain HTML/CSS/ES modules (ES2017 syntax for older Android browsers). ~100 KB, works offline after the first load.
 
@@ -28,10 +28,18 @@ Not in law, flagged in the app: the learner's test question counts and pass mark
 ## Languages
 - `js/i18n.js` holds English and the lookup; `js/lang/<code>.js` holds each language.
 - UI strings exist for all 5 languages but are **drafts that need first-language review**.
-- Rule and question **content is English in every language** until a reviewed translation is added to the `rules` /
+- **Afrikaans** has all content translated (`js/lang/af-content.js`: 105 rules with rewritten memory hooks, 137 questions,
+  number facts, routines). Draft — needs a first-language speaker, ideally a K53 instructor, to review it.
+- isiZulu, isiXhosa, Sepedi: rule and question **content is still English** until a reviewed translation is added to the `rules` /
   `questions` / `numbers` / `sequences` maps in the language file (format documented at the top of `js/i18n.js`).
   Memory hooks must be rewritten per language, not translated — rhymes don't survive translation.
 
 ## Testing
 Checked with Playwright across 280–768 px widths, landscape, 150 % font, dark mode, offline, in all 5 languages:
 no horizontal overflow, tap targets ≥ 44 px, no console errors; every quiz, mock, game and routine played through.
+
+Translation checks (automated): every rule/question ID present, same number of options, same tap-to-reveal blanks,
+and every number in a translation matches the English (catches 0,05 → 0,5-type mistakes).
+
+Size note: language files load for every user (~24 KB gzipped for Afrikaans). Before adding full content for more
+languages, switch to loading only the selected language.
