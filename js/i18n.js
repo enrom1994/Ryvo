@@ -48,6 +48,7 @@ var en = {
     aboutPrivacy: 'Your progress stays on this phone. No account. No data used after the first load.',
     reset: 'Reset my progress', resetConfirm: 'Delete all progress on this phone?',
     contentNote: 'Rule cards and questions are still in English while we translate them.',
+    installTitle: 'Install Ryvo on your phone', installSub: 'Opens like an app and works with no data.', installBtn: 'Install', installIos: 'Tap the Share button (the square with an arrow ↑), scroll down and tap “Add to Home Screen”.', installAndroid: 'Tap the ⋮ menu at the top right, then “Add to Home screen” or “Install app”. On Samsung Internet: ☰ → “Add page to” → “Home screen”.', installInApp: 'You opened this inside another app (like WhatsApp or Facebook), which can’t install apps. Tap ⋮ or ••• and choose “Open in Chrome” (or Safari), then install from there.', installHide: 'Hide',
     language: 'Language', draftNote: ''
   },
   sections: {

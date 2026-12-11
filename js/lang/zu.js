@@ -37,6 +37,7 @@ export default {
     aboutPrivacy: 'Inqubekela-phambili yakho ihlala kulolu cingo. Ayikho i-akhawunti. Ayikho idatha esetshenziswayo ngemuva kokulayisha kokuqala.',
     reset: 'Sula inqubekela-phambili yami', resetConfirm: 'Sula yonke inqubekela-phambili kulolu cingo?',
     contentNote: 'Amakhadi emithetho nemibuzo kusesesiNgisini ngesikhathi sisakuhumusha.',
+    installTitle: 'Faka i-Ryvo efonini yakho', installSub: 'Ivuleka njenge-app futhi isebenza ngaphandle kwedatha.', installBtn: 'Faka', installIos: 'Thepha inkinobho ethi Share (isikwele esinomcibisholo ↑), skrola phansi bese uthepha “Add to Home Screen”.', installAndroid: 'Thepha imenyu ethi ⋮ phezulu kwesokudla, bese uthi “Add to Home screen” noma “Install app”. Ku-Samsung Internet: ☰ → “Add page to” → “Home screen”.', installInApp: 'Ukuvule lokhu ngaphakathi kwenye i-app (njenge-WhatsApp noma i-Facebook), engakwazi ukufaka ama-app. Thepha ⋮ noma ••• bese ukhetha “Open in Chrome” (noma Safari), bese uyifaka lapho.', installHide: 'Fihla',
     language: 'Ulimi', draftNote: 'Ukuhumusha okusalungiswa — kusahlolwa izikhulumi zolimi.'
   },
   sections: {

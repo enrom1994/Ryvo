@@ -60,6 +60,7 @@ function home() {
     '<div class="logo">Ryvo</div><p class="tag">' + esc(t('tagline')) + '</p>' +
     (t('draftNote') && lang() !== 'en' ? '<p class="draft">' + esc(t('draftNote')) + '</p>' : '') +
     (streak ? '<div class="streak">🔥 ' + esc(t('streak', { n: streak })) + '</div>' : '') + '</section>' +
+    '<div id="install">' + installHtml() + '</div>' +
     '<section class="panel"><h2>' + esc(t('readiness')) + '</h2>' + meters +
     '<p class="hint">' + t('passLineHint') + '</p></section>' +
     '<nav class="actions" aria-label="Study">' +
@@ -83,6 +84,7 @@ function home() {
       '</div></section>' +
     '<a class="link" href="#/about">' + esc(t('sources')) + '</a>';
   document.getElementById('lang').onchange = function () { setLang(this.value); render(); };
+  wireInstall();
 }
 
 // ---------- learn ----------
@@ -418,6 +420,47 @@ function about() {
     '<button type="button" class="btn" id="reset">' + esc(t('reset')) + '</button></section>';
   document.getElementById('reset').onclick = function () { if (window.confirm(t('resetConfirm'))) { P.reset(); location.hash = '#/'; } };
 }
+
+// ---------- install banner ----------
+// Browsers hide "Add to Home screen" in their menus, and in-app browsers (WhatsApp, Facebook,
+// Instagram) can't install at all. Show the right steps for this phone, or a one-tap button
+// where the browser supports it (Chrome / Edge / Samsung Internet on Android).
+var installPrompt = null;
+function isStandalone() {
+  try { if (window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) { /* old browsers */ }
+  return window.navigator.standalone === true;
+}
+function installHidden() { try { return localStorage.getItem('ryvo.installHide') === '1'; } catch (e) { return false; } }
+function installHtml() {
+  if (isStandalone() || installHidden()) return '';
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua);
+  var body;
+  if (installPrompt) body = '<button type="button" class="btn primary" id="install-go">📲 ' + esc(t('installBtn')) + '</button>';
+  else if (inApp) body = '<p>' + esc(t('installInApp')) + '</p>';
+  else if (ios) body = '<p>' + esc(t('installIos')) + '</p>';
+  else if (android) body = '<p>' + esc(t('installAndroid')) + '</p>';
+  else return ''; // computers: nothing to show
+  return '<section class="panel install"><button type="button" class="install-x" id="install-x" aria-label="' + esc(t('installHide')) + '">✕</button>' +
+    '<h2>📲 ' + esc(t('installTitle')) + '</h2><p class="hint">' + esc(t('installSub')) + '</p>' + body + '</section>';
+}
+function wireInstall() {
+  var go = document.getElementById('install-go'), x = document.getElementById('install-x');
+  if (go) go.onclick = function () {
+    var e = installPrompt; if (!e) return;
+    e.prompt();
+    if (e.userChoice) e.userChoice.then(function () { installPrompt = null; refreshInstall(); });
+  };
+  if (x) x.onclick = function () { try { localStorage.setItem('ryvo.installHide', '1'); } catch (e) { /* ignore */ } refreshInstall(); };
+}
+function refreshInstall() {
+  var slot = document.getElementById('install');
+  if (slot) { slot.innerHTML = installHtml(); wireInstall(); }
+}
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installPrompt = e; refreshInstall(); });
+window.addEventListener('appinstalled', function () { installPrompt = null; refreshInstall(); });
 
 render();
 

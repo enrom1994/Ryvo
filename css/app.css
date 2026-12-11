@@ -173,3 +173,11 @@ b.no { color: var(--red); }
 .draft { margin: 8px auto 0; max-width: 34em; font-size: .8rem; color: var(--muted); }
 p.draft.center { padding: 8px 12px; border: 1px dashed var(--line); border-radius: 10px; }
 .blank { min-width: 4.5em; }
+
+/* Install banner */
+.install { position: relative; border: 2px solid var(--green); }
+.install h2 { padding-right: 44px; }
+.install p { margin: 6px 0 0; }
+.install .btn { margin-top: 10px; text-align: center; }
+.install-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent;
+  color: var(--muted); font: inherit; font-size: 1.1rem; cursor: pointer; border-radius: 50%; }

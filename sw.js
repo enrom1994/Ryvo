@@ -1,6 +1,6 @@
 // Offline-first: cache the whole app on first visit, serve from cache after that.
 // Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = 'ryvo-v4';
+const VERSION = 'ryvo-v5';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',

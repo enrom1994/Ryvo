@@ -37,6 +37,7 @@ export default {
     aboutPrivacy: 'Tšwelopele ya gago e dula mogaleng wo. Ga go na akhaonto. Ga go data ye e šomišwago ka morago ga go laiša la mathomo.',
     reset: 'Phumola tšwelopele ya ka', resetConfirm: 'Phumola tšwelopele ka moka mogaleng wo?',
     contentNote: 'Dikarata tša melao le dipotšišo di sa le ka Seisemane ge re sa di fetolela.',
+    installTitle: 'Tsenya Ryvo mogaleng wa gago', installSub: 'E bulega bjalo ka app gomme e šoma ntle le data.', installBtn: 'Tsenya', installIos: 'Kgotla konopo ya Share (sekwere se se nago le motšhetšo ↑), sepelela fase gomme o kgotle “Add to Home Screen”.', installAndroid: 'Kgotla menyu ya ⋮ godimo ka go le letona, ke moka “Add to Home screen” goba “Install app”. Go Samsung Internet: ☰ → “Add page to” → “Home screen”.', installInApp: 'O bulile se ka gare ga app ye nngwe (bjalo ka WhatsApp goba Facebook), yeo e sa kgonego go tsenya di-app. Kgotla ⋮ goba ••• gomme o kgethe “Open in Chrome” (goba Safari), ke moka o tsenye go tloga moo.', installHide: 'Uta',
     language: 'Polelo', draftNote: 'Phetolelo ya mathomo — e sa lekolwa ke dibui tša polelo.'
   },
   sections: {

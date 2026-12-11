@@ -38,6 +38,7 @@ export default {
     aboutPrivacy: 'Jou vordering bly op hierdie foon. Geen rekening nie. Geen data ná die eerste laai nie.',
     reset: 'Vee my vordering uit', resetConfirm: 'Vee alle vordering op hierdie foon uit?',
     contentNote: 'Reëlkaarte en vrae is nog in Engels terwyl ons hulle vertaal.',
+    installTitle: 'Installeer Ryvo op jou foon', installSub: 'Maak oop soos ’n app en werk sonder data.', installBtn: 'Installeer', installIos: 'Tik die Deel-knoppie (die vierkant met ’n pyl ↑), rol af en tik “Add to Home Screen” (Voeg by tuisskerm).', installAndroid: 'Tik die ⋮-kieslys regs bo, dan “Add to Home screen” of “Install app”. Op Samsung Internet: ☰ → “Add page to” → “Home screen”.', installInApp: 'Jy het dit binne ’n ander app oopgemaak (soos WhatsApp of Facebook), wat nie apps kan installeer nie. Tik ⋮ of ••• en kies “Open in Chrome” (of Safari), en installeer dan daarvandaan.', installHide: 'Versteek',
     language: 'Taal', draftNote: 'Konsepvertaling — word nog deur moedertaalsprekers nagegaan.'
   },
   sections: {
