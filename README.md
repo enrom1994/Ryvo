@@ -1,57 +1,37 @@
-# Ryvo — pass your K53, remember every rule
+# Ryvo — pass your K53
 
-An offline-first study app for South African learner's (and later driver's) licence candidates.
-Every rule is taught with a **memory hook**, a **picture-it story** and the **test trap** that catches people out.
+Offline-first web app (PWA) that helps South Africans pass the **learner's licence** and the **K53 driving test**.
+Every rule comes with a memory hook, a picture-it story and the test trap people fall for.
 
-## Why a PWA (and not a native app first)
-- **Data is expensive.** The whole app is ~50 KB and works fully offline after the first load.
-- **Low-end Android phones.** No framework, no build step, plain HTML/CSS/JS.
-- **No app-store friction.** You share a link, and people can "Add to Home screen". Wrap it with Capacitor/TWA for the Play Store later.
+## What's in it
+| | |
+|---|---|
+| Rule cards | 105 (Rules of the Road 50 · Signs & Markings 28 · Vehicle Controls 12 · K53 Driving Test 15) with tap-to-reveal blanks |
+| Questions | 137, spaced repetition (Leitner boxes) |
+| Mock test | 28 rules / 28 signs / 8 controls, per-section pass marks, timer |
+| Games | Number match (21 number facts), Steps in order (6 K53 routines) |
+| Languages | English, Afrikaans, isiZulu, isiXhosa, Sepedi — **UI only, draft** (see below) |
 
-## Features (MVP)
-- **Learn**: swipeable rule cards for Rules of the Road, Signs & Markings and Vehicle Controls.
-- **Practise**: each section on its own. A wrong answer immediately shows the hook and the trap.
-- **Smart review**: spaced repetition (Leitner boxes). A missed question comes back until it sticks.
-- **Mock test**: no feedback until the end, scored per section, the same way the DLTC scores it.
-- **Readiness meters**: mastery per section shown against the pass mark.
-- Progress stays on the phone (localStorage). No account is needed.
+No build step. Plain HTML/CSS/ES modules (ES2017 syntax for older Android browsers). ~100 KB, works offline after the first load.
 
-## Run locally
-```bash
-python3 -m http.server 8000   # then open http://localhost:8000
-```
-Any static host works (GitHub Pages, Netlify, Cloudflare Pages).
-**Bump `VERSION` in `sw.js` on every release** so phones pick up the change.
+Run locally: `python3 -m http.server 8765` and open http://localhost:8765.
 
-## Content accuracy — read this before adding rules
-Wrong content is worse than no content. Many K53 "facts" online are wrong.
-For example, "dip headlights within 150 m" is not in the regulations: reg 161 says to dip when the main beam "could cause dangerous glare".
+## Accuracy
+Every rule has a `status` and `source`:
+- `verified` (102) — checked against the primary text: National Road Traffic Act 93 of 1996, National Road Traffic Regulations 2000,
+  SADC Road Traffic Signs Manual Vol 1 (2012), K53 manual for light motor vehicles (Notice R.94 of 2006), gov.za.
+- `general` (2) — vehicle knowledge with no legal text (pedals, oil light).
+- `review` (1) — sources conflict: learner's licence validity (reg 101: 18 months vs gov.za: 24 months).
 
-Each rule in `js/data.js` has:
-- `source`: where the rule comes from.
-- `status`: `verified` (checked against the National Road Traffic Regulations text) or `review` (still to be checked).
+Not in law, flagged in the app: the learner's test question counts and pass marks (28/28/8, pass 22/23/6) are widely reported only.
 
-**Before public launch:**
-- [ ] Check every `review` rule against the official K53 manual and the NRTA/NRTR. Ideally have an accredited driving instructor sign it off.
-- [ ] Confirm the current question count and pass marks per section with a DLTC. Sources disagree. The app uses 22/28, 23/28 and 6/8.
-- [ ] Check sign artwork against the SADC Road Traffic Signs Manual.
-- [ ] Write the questions yourselves. Never copy them from paid question banks or other apps (copyright).
+## Languages
+- `js/i18n.js` holds English and the lookup; `js/lang/<code>.js` holds each language.
+- UI strings exist for all 5 languages but are **drafts that need first-language review**.
+- Rule and question **content is English in every language** until a reviewed translation is added to the `rules` /
+  `questions` / `numbers` / `sequences` maps in the language file (format documented at the top of `js/i18n.js`).
+  Memory hooks must be rewritten per language, not translated — rhymes don't survive translation.
 
-## Structure
-```
-index.html            app shell
-css/app.css           styles
-js/data.js            rules + questions (the product lives here)
-js/signs.js           inline SVG signs/markings
-js/progress.js        spaced repetition + progress (localStorage)
-js/app.js             views: home, learn, quiz, mock, results
-sw.js                 offline cache
-```
-
-## Roadmap
-1. Expand to the full syllabus: ~150 rules and 400+ questions, including all sign categories (regulatory, warning, guidance, markings).
-2. Code 1 (motorcycle) and Code 10/14 controls.
-3. Languages: isiZulu, isiXhosa, Afrikaans, Sesotho. The hooks need to be re-created in each language, not just translated.
-4. Driving test (K53 practical): observation routine, yard test (alley docking, parallel parking, hill start), and the common failure items.
-5. Audio hooks (voice notes) for learners who prefer listening.
-6. Monetisation: free core, then a once-off unlock for the full bank and mock tests (cheaper than a failed rebooking).
+## Testing
+Checked with Playwright across 280–768 px widths, landscape, 150 % font, dark mode, offline, in all 5 languages:
+no horizontal overflow, tap targets ≥ 44 px, no console errors; every quiz, mock, game and routine played through.

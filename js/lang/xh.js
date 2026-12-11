@@ -1,0 +1,47 @@
+// isiXhosa — DRAFT: UI only, needs review by a first-language speaker.
+export default {
+  ui: {
+    back: 'Buyela umva', tagline: 'Phumelela i-K53 yakho. Khumbula yonke imithetho.', streak: 'Iintsuku ezilandelelanayo: {n}',
+    readiness: 'Ukulungela uvavanyo lwe-learner’s', readinessAria: 'Ukulungela: {s}',
+    passLineHint: 'Umgca ngamanqaku okuphumelela. Kufuneka uphumelele <b>onke</b> amacandelo ngomhla wovavanyo.',
+    learnRules: 'Funda imithetho', ruleCardsSub: 'Amakhadi emithetho angama-{n} · cofa ubone',
+    smartReview: 'Uphononongo olukrelekrele', aboutToForget: 'Imibuzo osele uza kuyilibala', weakest: 'Imibuzo yakho ebuthathaka',
+    practise: 'Ziqhelise: {s}', mockTest: 'Uvavanyo lokuziqhelisa',
+    memoryGames: 'Imidlalo yememori', numberMatch: 'Dibanisa amanani', numberMatchSub: 'Amanani abantu abawalibalayo',
+    stepsOrder: 'Amanyathelo ngokulandelelana', stepsOrderSub: 'Iinkqubo ze-K53',
+    drivingPanel: 'Iphepha-mvume lokuqhuba (K53 practical)', drivingSub: 'Kwincwadi esemthethweni ye-K53. Ubuchule: <b>{n}%</b>',
+    learnTest: 'Funda ngovavanyo', quizMe: 'Ndibuze', sources: 'Imithombo nokuchaneka', learn: 'Funda',
+    hiddenFact: 'Inyani efihliweyo — cofa ukuze uyibone', tap: 'cofa',
+    stVerified: '✔ ihlolwe ngokomthombo', stGeneral: 'ulwazi ngokubanzi ngesithuthi (akukho mbhalo womthetho)', stReview: '⚠ imithombo iyaphikisana',
+    showAll: 'Bonisa konke', memoryHook: '🧠 Isikhumbuzi', pictureIt: '🎬 Yibone engqondweni', testTrap: '⚠️ Umgibe wovavanyo', note: 'ℹ️ Qaphela',
+    tapBlanksHint: 'Cofa izithuba ukuze uzivavanye phambi kokuba uzityhile.',
+    prev: '← Umva', next: 'Okulandelayo →', testMe: 'Ndivavanye ✓',
+    questionOf: 'Umbuzo {i} ku-{n}', answers: 'Iimpendulo', finishTest: 'Gqiba uvavanyo', seeResults: 'Bona iziphumo',
+    praise: ['Ewe! ✅', 'Sharp sharp ✅', 'Kuhle! ✅', 'Uchanile! ✅'],
+    notQuite: 'Hayi ncam — khumbula oku:',
+    results: 'Iziphumo', passed: 'Ubuya kuphumelela', greatRound: 'Wenze kakuhle!', notYetDrill: 'Akukabi — qhubeka uziqhelisa', keepGoing: 'Qhubeka',
+    timeLine: 'Ixesha: {n} imiz. Icandelo ngalinye kufuneka lifikelele amanqaku alo okuphumelela.',
+    fixThese: 'Lungisa ezi {n}', comeBack: 'Ezi ziza kubuya kuphononongo de uzazi.',
+    drill: 'Ziqhelise iimpazamo zam', home: 'Ekhaya',
+    matchHint: 'Cofa inani, uze ucofe intsingiselo yalo.', matched: '{d}/{r} zidityanisiwe',
+    mistake1: '{n} impazamo', mistakeN: '{n} iimpazamo',
+    perfectSecs: 'Kugqibelele! {s} s', newBest: 'Irekhodi yakho entsha!', lockIn: 'Zigcine engqondweni', playAgain: 'Dlala kwakhona',
+    orderHint: 'Cofa amanyathelo ngolandelelwano oluchanekileyo. Kwakhiwe kwincwadi esemthethweni ye-K53 nakuMthetho.',
+    stepsCount: '{n} amanyathelo', best: 'eyona: {x}', whatFirst: 'Yintoni eza kuqala? Cofa inyathelo elilandelayo.',
+    stepOf: 'Inyathelo {i} ku-{n}', notYetStep: 'Akukabi — inyathelo {i} ku-{n}',
+    perfectOrder: 'Ulandelelwano olugqibeleleyo!', fullRoutine: 'Inkqubo epheleleyo', tryAgain: 'Zama kwakhona', otherRoutines: 'Ezinye iinkqubo',
+    aboutP1: '<b>I-Ryvo sisixhobo sokufunda, ayilulo uvavanyo olusemthethweni.</b> Imibuzo ibhalwe ngokomthetho — ayiyiyo imibuzo ye-DLTC.',
+    aboutP2: '<b>{v} ku-{t}</b> imithetho ihlolwe ilizwi ngelizwi ngokomthombo ophambili. {g} lulwazi ngokubanzi ngesithuthi. {r} unemithombo esemthethweni ephikisanayo, kwaye uphawulwe kwikhadi lawo.',
+    sourcesH: 'Imithombo',
+    aboutFormat: 'Ubume bovavanyo lwe-learner’s olusetyenziswe apha (imithetho engama-28, iimpawu ezingama-28, izilawuli ezisi-8; ukuphumelela ≈ 22, 23 no-6) buxelwa kakhulu kodwa abupapashwanga emthethweni. Qinisekisa kwi-DLTC yakho.',
+    aboutPrivacy: 'Inkqubela yakho ihlala kule fowuni. Akukho akhawunti. Akukho datha isetyenziswayo emva kokulayisha kokuqala.',
+    reset: 'Cima inkqubela yam', resetConfirm: 'Cima yonke inkqubela kule fowuni?',
+    contentNote: 'Amakhadi emithetho nemibuzo asesesiNgesini ngoku sisawaguqulela.',
+    language: 'Ulwimi', draftNote: 'Inguqulelo eyidrafti — isahlolwa zizithethi zolwimi.'
+  },
+  sections: {
+    rules: { name: 'Imithetho yendlela', short: 'Imithetho' }, signs: { name: 'Iimpawu nemigca', short: 'Iimpawu' },
+    controls: { name: 'Izilawuli zesithuthi', short: 'Izilawuli' }, driving: { name: 'Uvavanyo lokuqhuba lwe-K53', short: 'Ukuqhuba' }
+  },
+  rules: {}, questions: {}, numbers: {}, sequences: {}
+};

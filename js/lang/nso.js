@@ -1,0 +1,47 @@
+// Sepedi (Sesotho sa Leboa) — DRAFT: UI only, needs review by a first-language speaker.
+export default {
+  ui: {
+    back: 'Boela morago', tagline: 'Phasa K53 ya gago. Gopola molao o mongwe le o mongwe.', streak: 'Matšatši a latelanago: {n}',
+    readiness: 'Go itokišetša teko ya learner’s', readinessAria: 'Go itokišetša: {s}',
+    passLineHint: 'Mothaladi ke maraka a go phasa. O swanetše go phasa dikarolo <b>ka moka</b> ka letšatši la teko.',
+    learnRules: 'Ithute melao', ruleCardsSub: 'Dikarata tša melao tše {n} · kgotla go bona',
+    smartReview: 'Poeletšo ye bohlale', aboutToForget: 'Dipotšišo tšeo o lego kgauswi le go di lebala', weakest: 'Dipotšišo tša gago tše fokolago',
+    practise: 'Itlwaetše: {s}', mockTest: 'Teko ya boitlwaetšo',
+    memoryGames: 'Dipapadi tša kgopolo', numberMatch: 'Bapetša dinomoro', numberMatchSub: 'Dinomoro tšeo batho ba di lebalago',
+    stepsOrder: 'Megato ka tatelano', stepsOrderSub: 'Ditshepedišo tša K53',
+    drivingPanel: 'Laesense ya go otlela (K53 practical)', drivingSub: 'Go tšwa pukung ya semmušo ya K53. Bokgoni: <b>{n}%</b>',
+    learnTest: 'Ithute ka teko', quizMe: 'Mpotšiše', sources: 'Methopo le go nepagala', learn: 'Ithute',
+    hiddenFact: 'Taba ye e utilwego — kgotla go e bona', tap: 'kgotla',
+    stVerified: '✔ e lekotšwe go methopo', stGeneral: 'tsebo ya kakaretšo ya sefatanaga (ga go na sengwalwa sa molao)', stReview: '⚠ methopo e a thulana',
+    showAll: 'Bontšha ka moka', memoryHook: '🧠 Segopotši', pictureIt: '🎬 Akanya ka yona', testTrap: '⚠️ Moreo wa teko', note: 'ℹ️ Ela hloko',
+    tapBlanksHint: 'Kgotla dikgoba go ileka pele o di bula.',
+    prev: '← Morago', next: 'Ye e latelago →', testMe: 'Ntekole ✓',
+    questionOf: 'Potšišo {i} go {n}', answers: 'Dikarabo', finishTest: 'Fetša teko', seeResults: 'Bona dipoelo',
+    praise: ['Ee! ✅', 'Sharp sharp ✅', 'Go botse! ✅', 'O nepile! ✅'],
+    notQuite: 'Aowa — gopola se:',
+    results: 'Dipoelo', passed: 'O be o tla phasa', greatRound: 'O dirile gabotse!', notYetDrill: 'Go sa le — tšwela pele o itlwaetša', keepGoing: 'Tšwela pele',
+    timeLine: 'Nako: metsotso ye {n}. Karolo ye nngwe le ye nngwe e swanetše go fihlelela maraka a yona a go phasa.',
+    fixThese: 'Lokiša tše {n}', comeBack: 'Tše di tla boela go Poeletšo go fihlela o di tseba.',
+    drill: 'Itlwaetše diphošo tša ka', home: 'Gae',
+    matchHint: 'Kgotla nomoro, ke moka o kgotle seo e se hlalosago.', matched: '{d}/{r} di bapeditšwe',
+    mistake1: 'phošo e {n}', mistakeN: 'diphošo tše {n}',
+    perfectSecs: 'Go phethagetše! {s} s', newBest: 'Rekhoto ya gago ye mpsha!', lockIn: 'Di gopole', playAgain: 'Bapala gape',
+    orderHint: 'Kgotla megato ka tatelano ye e nepagetšego. E agilwe go tšwa pukung ya semmušo ya K53 le Molaong.',
+    stepsCount: 'megato ye {n}', best: 'ye kaone: {x}', whatFirst: 'Go tla eng pele? Kgotla mogato wo o latelago.',
+    stepOf: 'Mogato {i} go {n}', notYetStep: 'Go sa le — mogato {i} go {n}',
+    perfectOrder: 'Tatelano ye e phethagetšego!', fullRoutine: 'Tshepedišo ka moka', tryAgain: 'Leka gape', otherRoutines: 'Ditshepedišo tše dingwe',
+    aboutP1: '<b>Ryvo ke thušo ya go ithuta, ga se teko ya semmušo.</b> Dipotšišo di ngwadilwe go ya ka molao — ga se dipotšišo tša DLTC.',
+    aboutP2: '<b>{v} go {t}</b> melao e lekotšwe lentšu ka lentšu go methopo ye megolo. {g} ke tsebo ya kakaretšo ya sefatanaga. {r} o na le methopo ya semmušo ye e thulanago, gomme o swailwe karateng ya gagwe.',
+    sourcesH: 'Methopo',
+    aboutFormat: 'Sebopego sa teko ya learner’s seo se šomišitšwego mo (melao ye 28, maswao a 28, ditaolo tše 8; go phasa ≈ 22, 23 le 6) se begwa kudu eupša ga se a gatišwa molaong. Netefatša go DLTC ya gago.',
+    aboutPrivacy: 'Tšwelopele ya gago e dula mogaleng wo. Ga go na akhaonto. Ga go data ye e šomišwago ka morago ga go laiša la mathomo.',
+    reset: 'Phumola tšwelopele ya ka', resetConfirm: 'Phumola tšwelopele ka moka mogaleng wo?',
+    contentNote: 'Dikarata tša melao le dipotšišo di sa le ka Seisemane ge re sa di fetolela.',
+    language: 'Polelo', draftNote: 'Phetolelo ya mathomo — e sa lekolwa ke dibui tša polelo.'
+  },
+  sections: {
+    rules: { name: 'Melao ya tsela', short: 'Melao' }, signs: { name: 'Maswao le methaladi', short: 'Maswao' },
+    controls: { name: 'Ditaolo tša sefatanaga', short: 'Ditaolo' }, driving: { name: 'Teko ya go otlela ya K53', short: 'Go otlela' }
+  },
+  rules: {}, questions: {}, numbers: {}, sequences: {}
+};

@@ -1,6 +1,7 @@
 import { SECTIONS, RULES, QUESTIONS, NUMBERS, SEQUENCES } from './data.js';
 import { signSvg, markSvg, visualHtml } from './signs.js';
 import * as P from './progress.js';
+import { LANGS, lang, setLang, t, mistakes as mx, sec, rc, qc, seqc, numc, contentInEnglish } from './i18n.js';
 
 // Syntax kept at ES2017 level (no ?. ?? ||=) so older Android browsers run it.
 var $app = document.getElementById('app');
@@ -34,7 +35,7 @@ function render() {
 window.addEventListener('hashchange', render);
 
 function header(title, back) {
-  return '<header class="bar"><a class="back" href="' + (back || '#/') + '" aria-label="Back">←</a><h1>' + esc(title) + '</h1></header>';
+  return '<header class="bar"><a class="back" href="' + (back || '#/') + '" aria-label="' + esc(t('back')) + '">←</a><h1>' + esc(title) + '</h1></header>';
 }
 
 // ---------- home ----------
@@ -46,50 +47,54 @@ function home() {
     var m = P.mastery(qsIn(key));
     var ready = m >= s.passPct;
     return '<div class="meter">' +
-      '<div class="meter-top"><span>' + s.icon + ' ' + s.name + '</span><b class="' + (ready ? 'ok' : '') + '">' + pct(m) + '%</b></div>' +
-      '<div class="track" role="progressbar" aria-label="' + s.name + ' readiness" aria-valuenow="' + pct(m) + '" aria-valuemin="0" aria-valuemax="100">' +
+      '<div class="meter-top"><span>' + s.icon + ' ' + esc(sec(key, 'name')) + '</span><b class="' + (ready ? 'ok' : '') + '">' + pct(m) + '%</b></div>' +
+      '<div class="track" role="progressbar" aria-label="' + esc(t('readinessAria', { s: sec(key, 'name') })) + '" aria-valuenow="' + pct(m) + '" aria-valuemin="0" aria-valuemax="100">' +
       '<div class="fill ' + (ready ? 'ok' : '') + '" style="width:' + pct(m) + '%"></div>' +
       '<div class="pass-line" style="left:' + pct(s.passPct) + '%"></div></div></div>';
   }).join('');
   var drive = P.mastery(qsIn('driving'));
 
   $app.innerHTML =
-    '<section class="hero"><div class="logo">Ryvo</div><p class="tag">Pass your K53. Remember every rule.</p>' +
-    (streak ? '<div class="streak">🔥 ' + streak + '-day streak</div>' : '') + '</section>' +
-    '<section class="panel"><h2>Learner’s test readiness</h2>' + meters +
-    '<p class="hint">The line is the pass mark. You must pass <b>every</b> section on the day.</p></section>' +
+    '<section class="hero"><label class="lang"><span aria-hidden="true">🌐</span><span class="sr">' + esc(t('language')) + '</span><select id="lang" aria-label="' + esc(t('language')) + '">' +
+      LANGS.map(function (l) { return '<option value="' + l.code + '"' + (l.code === lang() ? ' selected' : '') + '>' + l.name + '</option>'; }).join('') + '</select></label>' +
+    '<div class="logo">Ryvo</div><p class="tag">' + esc(t('tagline')) + '</p>' +
+    (t('draftNote') && lang() !== 'en' ? '<p class="draft">' + esc(t('draftNote')) + '</p>' : '') +
+    (streak ? '<div class="streak">🔥 ' + esc(t('streak', { n: streak })) + '</div>' : '') + '</section>' +
+    '<section class="panel"><h2>' + esc(t('readiness')) + '</h2>' + meters +
+    '<p class="hint">' + t('passLineHint') + '</p></section>' +
     '<nav class="actions" aria-label="Study">' +
-      '<a class="btn primary" href="#/learn">📖 Learn the rules<small>' + RULES.length + ' rule cards · tap to reveal</small></a>' +
-      '<a class="btn ' + (due ? 'warn' : '') + '" href="#/quiz/review">🧠 Smart review ' + (due ? '<span class="badge">' + due + '</span>' : '') +
-        '<small>' + (due ? 'Questions you’re about to forget' : 'Your weakest questions') + '</small></a>' +
+      '<a class="btn primary" href="#/learn">📖 ' + esc(t('learnRules')) + '<small>' + esc(t('ruleCardsSub', { n: RULES.length })) + '</small></a>' +
+      '<a class="btn ' + (due ? 'warn' : '') + '" href="#/quiz/review">🧠 ' + esc(t('smartReview')) + ' ' + (due ? '<span class="badge">' + due + '</span>' : '') +
+        '<small>' + esc(due ? t('aboutToForget') : t('weakest')) + '</small></a>' +
       '<div class="grid2">' +
-        LEARNER.map(function (k) { return '<a class="btn tile" href="#/quiz/practice/' + k + '"><span class="big">' + SECTIONS[k].icon + '</span>Practise ' + SECTIONS[k].short + '</a>'; }).join('') +
-        '<a class="btn tile dark" href="#/quiz/mock"><span class="big">⏱️</span>Mock test</a>' +
+        LEARNER.map(function (k) { return '<a class="btn tile" href="#/quiz/practice/' + k + '"><span class="big">' + SECTIONS[k].icon + '</span>' + esc(t('practise', { s: sec(k, 'short') })) + '</a>'; }).join('') +
+        '<a class="btn tile dark" href="#/quiz/mock"><span class="big">⏱️</span>' + esc(t('mockTest')) + '</a>' +
       '</div>' +
     '</nav>' +
-    '<section class="panel"><h2>🎮 Memory games</h2><div class="grid2">' +
-      '<a class="btn tile" href="#/match"><span class="big">🔢</span>Number match<small>The numbers people forget</small></a>' +
-      '<a class="btn tile" href="#/order"><span class="big">🪜</span>Steps in order<small>K53 routines</small></a>' +
+    '<section class="panel"><h2>🎮 ' + esc(t('memoryGames')) + '</h2><div class="grid2">' +
+      '<a class="btn tile" href="#/match"><span class="big">🔢</span>' + esc(t('numberMatch')) + '<small>' + esc(t('numberMatchSub')) + '</small></a>' +
+      '<a class="btn tile" href="#/order"><span class="big">🪜</span>' + esc(t('stepsOrder')) + '<small>' + esc(t('stepsOrderSub')) + '</small></a>' +
     '</div></section>' +
-    '<section class="panel"><h2>🚗 Driver’s licence (K53 practical)</h2>' +
-      '<p class="hint" style="margin-top:0">From the official K53 test manual. Mastery: <b>' + pct(drive) + '%</b></p>' +
+    '<section class="panel"><h2>🚗 ' + esc(t('drivingPanel')) + '</h2>' +
+      '<p class="hint" style="margin-top:0">' + t('drivingSub', { n: pct(drive) }) + '</p>' +
       '<div class="grid2">' +
-        '<a class="btn tile" href="#/cards/driving/0"><span class="big">📖</span>Learn the test</a>' +
-        '<a class="btn tile" href="#/quiz/practice/driving"><span class="big">✅</span>Quiz me</a>' +
+        '<a class="btn tile" href="#/cards/driving/0"><span class="big">📖</span>' + esc(t('learnTest')) + '</a>' +
+        '<a class="btn tile" href="#/quiz/practice/driving"><span class="big">✅</span>' + esc(t('quizMe')) + '</a>' +
       '</div></section>' +
-    '<a class="link" href="#/about">Sources & accuracy</a>';
+    '<a class="link" href="#/about">' + esc(t('sources')) + '</a>';
+  document.getElementById('lang').onchange = function () { setLang(this.value); render(); };
 }
 
 // ---------- learn ----------
 function learnIndex() {
-  $app.innerHTML = header('Learn') + Object.keys(SECTIONS).map(function (key) {
+  $app.innerHTML = header(t('learn')) + Object.keys(SECTIONS).map(function (key) {
     var s = SECTIONS[key];
     var rules = RULES.filter(function (r) { return r.section === key; });
     var seen = rules.filter(function (r) { return P.isSeen(r.id); }).length;
     return '<section class="panel">' +
-      '<a class="section-head" href="#/cards/' + key + '/0"><h2>' + s.icon + ' ' + s.name + '</h2><span>' + seen + '/' + rules.length + ' ›</span></a>' +
+      '<a class="section-head" href="#/cards/' + key + '/0"><h2>' + s.icon + ' ' + esc(sec(key, 'name')) + '</h2><span>' + seen + '/' + rules.length + ' ›</span></a>' +
       '<ul class="rule-list">' + rules.map(function (r, i) {
-        return '<li><a href="#/cards/' + key + '/' + i + '"><span aria-hidden="true">' + (P.isSeen(r.id) ? '✅' : '⚪') + '</span> ' + esc(r.title) + '</a></li>';
+        return '<li><a href="#/cards/' + key + '/' + i + '"><span aria-hidden="true">' + (P.isSeen(r.id) ? '✅' : '⚪') + '</span> ' + esc(rc(r, 'title')) + '</a></li>';
       }).join('') + '</ul></section>';
   }).join('');
 }
@@ -97,26 +102,30 @@ function learnIndex() {
 function clozeHtml(text) {
   // Escape first; [[ ]] survive escaping, then become tap-to-reveal blanks.
   return esc(text).replace(/\[\[(.+?)\]\]/g, function (_, inner) {
-    return '<button type="button" class="blank" aria-label="Hidden fact — tap to reveal"><span>' + inner + '</span></button>';
+    return '<button type="button" class="blank" aria-label="' + esc(t('hiddenFact')) + '" data-tap="' + esc(t('tap')) + '"><span>' + inner + '</span></button>';
   });
 }
 
+function contentNote() {
+  return contentInEnglish() ? '<p class="draft center">' + esc(t('contentNote')) + '</p>' : '';
+}
+
 function statusLabel(r) {
-  if (r.status === 'verified') return '✔ checked against the source';
-  if (r.status === 'general') return 'general vehicle knowledge (no legal text)';
-  return '⚠ sources conflict';
+  if (r.status === 'verified') return t('stVerified');
+  if (r.status === 'general') return t('stGeneral');
+  return t('stReview');
 }
 
 function ruleCard(r, opts) {
   opts = opts || {};
   return '<article class="card">' + visualHtml(r.visual) +
-    '<h2>' + esc(r.title) + '</h2>' +
-    '<p class="rule">' + (opts.cloze ? clozeHtml(r.rule) : esc(plain(r.rule))) + '</p>' +
-    (opts.cloze && /\[\[/.test(r.rule) ? '<button type="button" class="reveal-all">Show all</button>' : '') +
-    '<div class="hook"><span>🧠 Memory hook</span>' + esc(r.hook) + '</div>' +
-    '<div class="story"><span>🎬 Picture it</span>' + esc(r.story) + '</div>' +
-    '<div class="trap"><span>⚠️ Test trap</span>' + esc(r.trap) + '</div>' +
-    (r.note ? '<div class="note"><span>ℹ️ Note</span>' + esc(r.note) + '</div>' : '') +
+    '<h2>' + esc(rc(r, 'title')) + '</h2>' +
+    '<p class="rule">' + (opts.cloze ? clozeHtml(rc(r, 'rule')) : esc(plain(rc(r, 'rule')))) + '</p>' +
+    (opts.cloze && /\[\[/.test(rc(r, 'rule')) ? '<button type="button" class="reveal-all">' + esc(t('showAll')) + '</button>' : '') +
+    '<div class="hook"><span>' + esc(t('memoryHook')) + '</span>' + esc(rc(r, 'hook')) + '</div>' +
+    '<div class="story"><span>' + esc(t('pictureIt')) + '</span>' + esc(rc(r, 'story')) + '</div>' +
+    '<div class="trap"><span>' + esc(t('testTrap')) + '</span>' + esc(rc(r, 'trap')) + '</div>' +
+    (r.note ? '<div class="note"><span>' + esc(t('note')) + '</span>' + esc(rc(r, 'note')) + '</div>' : '') +
     '<p class="src">' + esc(r.source) + ' · ' + statusLabel(r) + '</p></article>';
 }
 
@@ -138,12 +147,12 @@ function learnCards(section, idx) {
   P.markSeen(r.id);
   var prev = i > 0 ? '#/cards/' + section + '/' + (i - 1) : null;
   var next = i < rules.length - 1 ? '#/cards/' + section + '/' + (i + 1) : '#/quiz/practice/' + section;
-  $app.innerHTML = header(SECTIONS[section].short + ' · ' + (i + 1) + '/' + rules.length, '#/learn') +
+  $app.innerHTML = header(sec(section, 'short') + ' · ' + (i + 1) + '/' + rules.length, '#/learn') +
     '<div class="progress" aria-hidden="true"><div style="width:' + pct((i + 1) / rules.length) + '%"></div></div>' +
-    '<p class="hint center">Tap the blanks to test yourself before you reveal them.</p>' +
+    contentNote() + '<p class="hint center">' + esc(t('tapBlanksHint')) + '</p>' +
     ruleCard(r, { cloze: true }) +
-    '<div class="pager">' + (prev ? '<a class="btn" href="' + prev + '">← Back</a>' : '<span></span>') +
-    '<a class="btn primary" href="' + next + '">' + (i < rules.length - 1 ? 'Next →' : 'Test me ✓') + '</a></div>';
+    '<div class="pager">' + (prev ? '<a class="btn" href="' + prev + '">' + esc(t('prev')) + '</a>' : '<span></span>') +
+    '<a class="btn primary" href="' + next + '">' + esc(i < rules.length - 1 ? t('next') : t('testMe')) + '</a></div>';
   wireCloze($app);
   var x0 = null, y0 = null;
   $app.ontouchstart = function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; };
@@ -165,15 +174,15 @@ function quizStart(mode, section) {
     pool = QUESTIONS.filter(function (q) { return P.isDue(q.id); });
     if (!pool.length) pool = shuffle(QUESTIONS).sort(function (a, b) { return P.card(a.id).box - P.card(b.id).box; }).slice(0, 10);
     pool = shuffle(pool).slice(0, 20);
-    title = 'Smart review';
+    title = t('smartReview');
   } else if (mode === 'mock') {
     pool = [];
     LEARNER.forEach(function (k) { pool = pool.concat(shuffle(qsIn(k)).slice(0, MOCK_COUNTS[k])); });
-    title = 'Mock test';
+    title = t('mockTest');
   } else {
     if (!SECTIONS[section]) return home();
     pool = shuffle(qsIn(section));
-    title = SECTIONS[section].name;
+    title = sec(section, 'name');
   }
   runQuiz({ mode: mode, title: title, pool: pool.map(function (q) { return { q: q, order: shuffle(q.options.map(function (_, i) { return i; })) }; }) });
 }
@@ -191,15 +200,15 @@ function runQuiz(quiz) {
   var t0 = Date.now();
 
   function show() {
-    var item = quiz.pool[i], q = item.q;
+    var item = quiz.pool[i], q = item.q, tq = qc(q);
     var section = ruleById[q.ruleId].section;
     $app.innerHTML = header(quiz.title) +
       '<div class="progress" aria-hidden="true"><div style="width:' + pct(i / quiz.pool.length) + '%"></div></div>' +
-      '<p class="count">' + SECTIONS[section].icon + ' Question ' + (i + 1) + ' of ' + quiz.pool.length +
+      '<p class="count">' + SECTIONS[section].icon + ' ' + esc(t('questionOf', { i: i + 1, n: quiz.pool.length })) +
       (quiz.mode === 'mock' ? ' · <span id="clock">0:00</span>' : '') + '</p>' +
-      '<article class="card q">' + questionVisual(q) + '<h2>' + esc(q.q) + '</h2>' +
-      '<div class="options" role="group" aria-label="Answers">' + item.order.map(function (oi, n) {
-        return '<button type="button" class="opt" data-oi="' + oi + '"><b aria-hidden="true">' + 'ABC'[n] + '</b><span>' + esc(q.options[oi]) + '</span></button>';
+      (i === 0 ? contentNote() : '') + '<article class="card q">' + questionVisual(q) + '<h2>' + esc(tq.q) + '</h2>' +
+      '<div class="options" role="group" aria-label="' + esc(t('answers')) + '">' + item.order.map(function (oi, n) {
+        return '<button type="button" class="opt" data-oi="' + oi + '"><b aria-hidden="true">' + 'ABC'[n] + '</b><span>' + esc(tq.options[oi]) + '</span></button>';
       }).join('') + '</div><div id="fb" aria-live="polite"></div></article>';
     Array.prototype.forEach.call($app.querySelectorAll('.opt'), function (btn) { btn.onclick = function () { choose(+btn.dataset.oi); }; });
     if (quiz.mode === 'mock') tick();
@@ -223,7 +232,7 @@ function runQuiz(quiz) {
       Array.prototype.forEach.call($app.querySelectorAll('.opt'), function (b) { b.classList.toggle('sel', +b.dataset.oi === oi); b.setAttribute('aria-pressed', +b.dataset.oi === oi ? 'true' : 'false'); });
       var fb = $app.querySelector('#fb');
       if (!fb.firstChild) {
-        fb.innerHTML = '<button type="button" class="btn primary" id="next">' + (i < quiz.pool.length - 1 ? 'Next →' : 'Finish test') + '</button>';
+        fb.innerHTML = '<button type="button" class="btn primary" id="next">' + esc(i < quiz.pool.length - 1 ? t('next') : t('finishTest')) + '</button>';
         fb.firstChild.onclick = function () { var q2 = quiz.pool[i].q; answers.push({ q: q2, chosen: pending, correct: pending === q2.answer }); P.record(q2.id, pending === q2.answer); advance(); };
       }
       return;
@@ -237,11 +246,11 @@ function runQuiz(quiz) {
     });
     var r = ruleById[q.ruleId];
     $app.querySelector('#fb').innerHTML =
-      '<div class="fb ' + (correct ? 'good' : 'bad') + '"><b>' + (correct ? pick(['Lekker! ✅', 'Sharp sharp ✅', 'Spot on ✅', 'Yebo! ✅']) : 'Not quite — lock this in:') + '</b>' +
-      (correct ? '<p class="mini">' + esc(r.hook) + '</p>' :
-        '<p>' + esc(plain(r.rule)) + '</p><div class="hook"><span>🧠 Memory hook</span>' + esc(r.hook) + '</div>' +
-        '<div class="trap"><span>⚠️ Test trap</span>' + esc(r.trap) + '</div>') +
-      '</div><button type="button" class="btn primary" id="next">' + (i < quiz.pool.length - 1 ? 'Next →' : 'See results') + '</button>';
+      '<div class="fb ' + (correct ? 'good' : 'bad') + '"><b>' + (correct ? esc(pick(t('praise'))) : esc(t('notQuite'))) + '</b>' +
+      (correct ? '<p class="mini">' + esc(rc(r, 'hook')) + '</p>' :
+        '<p>' + esc(plain(rc(r, 'rule'))) + '</p><div class="hook"><span>' + esc(t('memoryHook')) + '</span>' + esc(rc(r, 'hook')) + '</div>' +
+        '<div class="trap"><span>' + esc(t('testTrap')) + '</span>' + esc(rc(r, 'trap')) + '</div>') +
+      '</div><button type="button" class="btn primary" id="next">' + esc(i < quiz.pool.length - 1 ? t('next') : t('seeResults')) + '</button>';
     var nx = $app.querySelector('#next');
     nx.onclick = advance;
     try { nx.scrollIntoView({ behavior: 'smooth', block: 'end' }); } catch (e) { nx.scrollIntoView(false); }
@@ -269,20 +278,20 @@ function results(quiz, answers, ms) {
   var wrong = answers.filter(function (a) { return !a.correct; });
   var mins = Math.round(ms / 60000);
 
-  $app.innerHTML = header('Results') +
+  $app.innerHTML = header(t('results')) +
     '<section class="panel result ' + (allPass ? 'good' : 'bad') + '"><div class="big-emoji" aria-hidden="true">' + (allPass ? '🎉' : '💪') + '</div>' +
-    '<h2>' + (allPass ? (quiz.mode === 'mock' ? 'You would have PASSED' : 'Great round!') : (quiz.mode === 'mock' ? 'Not yet — keep drilling' : 'Keep going')) + '</h2>' +
+    '<h2>' + esc(allPass ? (quiz.mode === 'mock' ? t('passed') : t('greatRound')) : (quiz.mode === 'mock' ? t('notYetDrill') : t('keepGoing'))) + '</h2>' +
     rows.map(function (r) {
-      return '<div class="res-row"><span>' + SECTIONS[r.k].icon + ' ' + SECTIONS[r.k].name + '</span><b class="' + (r.pass ? 'ok' : 'no') + '">' + r.right + '/' + r.total + ' ' + (r.pass ? '✓' : '✗') + '</b></div>';
+      return '<div class="res-row"><span>' + SECTIONS[r.k].icon + ' ' + esc(sec(r.k, 'name')) + '</span><b class="' + (r.pass ? 'ok' : 'no') + '">' + r.right + '/' + r.total + ' ' + (r.pass ? '✓' : '✗') + '</b></div>';
     }).join('') +
-    (quiz.mode === 'mock' ? '<p class="hint">Time: ' + mins + ' min. Each section must reach its own pass mark.</p>' : '') +
+    (quiz.mode === 'mock' ? '<p class="hint">' + esc(t('timeLine', { n: mins })) + '</p>' : '') +
     '</section>' +
-    (wrong.length ? '<section class="panel"><h2>Fix these ' + wrong.length + '</h2>' + wrong.map(function (a) {
-      var r = ruleById[a.q.ruleId];
-      return '<div class="wrong-item"><p class="wq">' + esc(a.q.q) + '</p><p>✗ ' + esc(a.q.options[a.chosen]) + '<br>✓ <b>' + esc(a.q.options[a.q.answer]) + '</b></p>' +
-        '<div class="hook"><span>🧠</span>' + esc(r.hook) + '</div></div>';
-    }).join('') + '<p class="hint">These come back in Smart review until they stick.</p></section>' : '') +
-    '<nav class="actions">' + (wrong.length ? '<a class="btn warn" href="#/quiz/review">🧠 Drill my mistakes</a>' : '') + '<a class="btn" href="#/">Home</a></nav>';
+    (wrong.length ? '<section class="panel"><h2>' + esc(t('fixThese', { n: wrong.length })) + '</h2>' + wrong.map(function (a) {
+      var r = ruleById[a.q.ruleId], tq = qc(a.q);
+      return '<div class="wrong-item"><p class="wq">' + esc(tq.q) + '</p><p>✗ ' + esc(tq.options[a.chosen]) + '<br>✓ <b>' + esc(tq.options[a.q.answer]) + '</b></p>' +
+        '<div class="hook"><span>🧠</span>' + esc(rc(r, 'hook')) + '</div></div>';
+    }).join('') + '<p class="hint">' + esc(t('comeBack')) + '</p></section>' : '') +
+    '<nav class="actions">' + (wrong.length ? '<a class="btn warn" href="#/quiz/review">🧠 ' + esc(t('drill')) + '</a>' : '') + '<a class="btn" href="#/">' + esc(t('home')) + '</a></nav>';
 }
 
 // ---------- game: number match ----------
@@ -292,14 +301,14 @@ function matchGame() {
   var used = {}, pairs = [];
   shuffle(NUMBERS).forEach(function (p) { if (pairs.length < ROUND && !used[p.n]) { used[p.n] = 1; pairs.push(p); } });
   var left = shuffle(pairs.map(function (p, i) { return { i: i, t: p.n }; }));
-  var right = shuffle(pairs.map(function (p, i) { return { i: i, t: p.m }; }));
+  var right = shuffle(pairs.map(function (p, i) { return { i: i, t: numc(p, NUMBERS.indexOf(p)) }; }));
   var sel = null, done = 0, mistakes = 0, missed = {}, t0 = Date.now();
 
-  $app.innerHTML = header('Number match') +
-    '<p class="hint center">Tap a number, then tap what it means.</p>' +
+  $app.innerHTML = header(t('numberMatch')) +
+    '<p class="hint center">' + esc(t('matchHint')) + '</p>' +
     '<div class="match"><div class="col">' + left.map(function (x) { return '<button type="button" class="chip num" data-i="' + x.i + '">' + esc(x.t) + '</button>'; }).join('') + '</div>' +
     '<div class="col">' + right.map(function (x) { return '<button type="button" class="chip mean" data-i="' + x.i + '">' + esc(x.t) + '</button>'; }).join('') + '</div></div>' +
-    '<p class="count center" aria-live="polite" id="mstat">0/' + ROUND + ' matched · 0 mistakes</p>';
+    '<p class="count center" aria-live="polite" id="mstat">' + esc(t('matched', { d: 0, r: ROUND }) + ' · ' + mx(0)) + '</p>';
 
   var stat = document.getElementById('mstat');
   Array.prototype.forEach.call($app.querySelectorAll('.chip'), function (b) {
@@ -317,7 +326,7 @@ function matchGame() {
         mistakes++; missed[a.dataset.i] = missed[b.dataset.i] = 1; buzz([30, 40, 30]);
         [a, b].forEach(function (x) { x.classList.add('shake'); setTimeout(function () { x.classList.remove('shake'); }, 400); });
       }
-      stat.textContent = done + '/' + ROUND + ' matched · ' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's');
+      stat.textContent = t('matched', { d: done, r: ROUND }) + ' · ' + mx(mistakes);
       if (done === ROUND) setTimeout(function () { matchDone(pairs, mistakes, Object.keys(missed), Date.now() - t0); }, 350);
     };
   });
@@ -327,54 +336,55 @@ function matchDone(pairs, mistakes, missedIdx, ms) {
   var secs = Math.round(ms / 1000);
   var score = mistakes * 1000 + secs; // fewer mistakes first, then faster
   var best = P.saveGame('match', score, true);
-  $app.innerHTML = header('Number match') +
+  $app.innerHTML = header(t('numberMatch')) +
     '<section class="panel result ' + (mistakes ? 'bad' : 'good') + '"><div class="big-emoji" aria-hidden="true">' + (mistakes ? '🔁' : '🏆') + '</div>' +
-    '<h2>' + (mistakes ? mistakes + ' mistake' + (mistakes === 1 ? '' : 's') + ' · ' + secs + ' s' : 'Perfect! ' + secs + ' s') + '</h2>' +
-    (best ? '<p class="hint">New personal best!</p>' : '') + '</section>' +
-    '<section class="panel"><h2>Lock them in</h2>' + pairs.map(function (p, i) {
+    '<h2>' + esc(mistakes ? mx(mistakes) + ' · ' + secs + ' s' : t('perfectSecs', { s: secs })) + '</h2>' +
+    (best ? '<p class="hint">' + esc(t('newBest')) + '</p>' : '') + '</section>' +
+    '<section class="panel"><h2>' + esc(t('lockIn')) + '</h2>' + pairs.map(function (p, i) {
       var r = ruleById[p.ruleId];
-      return '<div class="wrong-item' + (missedIdx.indexOf(String(i)) >= 0 ? ' missed' : '') + '"><p class="wq">' + esc(p.n) + ' — ' + esc(p.m) + '</p><div class="hook"><span>🧠</span>' + esc(r.hook) + '</div></div>';
+      return '<div class="wrong-item' + (missedIdx.indexOf(String(i)) >= 0 ? ' missed' : '') + '"><p class="wq">' + esc(p.n) + ' — ' + esc(numc(p, NUMBERS.indexOf(p))) + '</p><div class="hook"><span>🧠</span>' + esc(rc(r, 'hook')) + '</div></div>';
     }).join('') + '</section>' +
-    '<nav class="actions"><button type="button" class="btn primary" id="again">Play again</button><a class="btn" href="#/">Home</a></nav>';
+    '<nav class="actions"><button type="button" class="btn primary" id="again">' + esc(t('playAgain')) + '</button><a class="btn" href="#/">' + esc(t('home')) + '</a></nav>';
   document.getElementById('again').onclick = function () { matchGame(); window.scrollTo(0, 0); };
 }
 
 // ---------- game: steps in order ----------
 function orderIndex() {
-  $app.innerHTML = header('Steps in order') +
-    '<p class="hint center">Tap the steps in the right order. Built from the official K53 manual and the Act.</p>' +
+  $app.innerHTML = header(t('stepsOrder')) +
+    '<p class="hint center">' + esc(t('orderHint')) + '</p>' +
     '<nav class="actions">' + SEQUENCES.map(function (s) {
       var best = P.gameBest(s.id);
-      return '<a class="btn" href="#/seq/' + s.id + '">🪜 ' + esc(s.title) + '<small>' + s.steps.length + ' steps' + (best !== undefined ? ' · best: ' + best + ' mistake' + (best === 1 ? '' : 's') : '') + '</small></a>';
+      return '<a class="btn" href="#/seq/' + s.id + '">🪜 ' + esc(seqc(s).title) + '<small>' + esc(t('stepsCount', { n: s.steps.length }) + (best !== undefined ? ' · ' + t('best', { x: mx(best) }) : '')) + '</small></a>';
     }).join('') + '</nav>';
 }
 
 function orderGame(id) {
   var seq = SEQUENCES.filter(function (s) { return s.id === id; })[0];
   if (!seq) return orderIndex();
+  var ts = seqc(seq);
   var pos = 0, mistakes = 0;
-  var deck = shuffle(seq.steps.map(function (t, i) { return { i: i, t: t }; }));
+  var deck = shuffle(ts.steps.map(function (x, i) { return { i: i, t: x }; }));
 
-  $app.innerHTML = header(seq.title, '#/order') +
-    '<p class="hint center">What comes first? Tap the next step.</p>' +
+  $app.innerHTML = header(ts.title, '#/order') +
+    '<p class="hint center">' + esc(t('whatFirst')) + '</p>' +
     '<ol class="done-steps" id="done"></ol>' +
     '<div class="options" id="deck">' + deck.map(function (d) { return '<button type="button" class="opt step" data-i="' + d.i + '"><span>' + esc(d.t) + '</span></button>'; }).join('') + '</div>' +
-    '<p class="count center" aria-live="polite" id="ostat">Step 1 of ' + seq.steps.length + '</p>';
+    '<p class="count center" aria-live="polite" id="ostat">' + esc(t('stepOf', { i: 1, n: seq.steps.length })) + '</p>';
 
   var doneEl = document.getElementById('done'), stat = document.getElementById('ostat');
   Array.prototype.forEach.call($app.querySelectorAll('.step'), function (b) {
     b.onclick = function () {
       if (+b.dataset.i === pos) {
         buzz(12);
-        var li = document.createElement('li'); li.textContent = seq.steps[pos]; doneEl.appendChild(li);
+        var li = document.createElement('li'); li.textContent = ts.steps[pos]; doneEl.appendChild(li);
         b.parentNode.removeChild(b);
         pos++;
         if (pos === seq.steps.length) return orderDone(seq, mistakes);
-        stat.textContent = 'Step ' + (pos + 1) + ' of ' + seq.steps.length + (mistakes ? ' · ' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's') : '');
+        stat.textContent = t('stepOf', { i: pos + 1, n: seq.steps.length }) + (mistakes ? ' · ' + mx(mistakes) : '');
       } else {
         mistakes++; buzz([30, 40, 30]);
         b.classList.add('shake', 'wrong'); setTimeout(function () { b.classList.remove('shake', 'wrong'); }, 450);
-        stat.textContent = 'Not yet — step ' + (pos + 1) + ' of ' + seq.steps.length + ' · ' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's');
+        stat.textContent = t('notYetStep', { i: pos + 1, n: seq.steps.length }) + ' · ' + mx(mistakes);
       }
     };
   });
@@ -382,31 +392,31 @@ function orderGame(id) {
 
 function orderDone(seq, mistakes) {
   var best = P.saveGame(seq.id, mistakes, true);
-  var r = ruleById[seq.ruleId];
-  $app.innerHTML = header(seq.title, '#/order') +
+  var r = ruleById[seq.ruleId], ts = seqc(seq);
+  $app.innerHTML = header(ts.title, '#/order') +
     '<section class="panel result ' + (mistakes ? 'bad' : 'good') + '"><div class="big-emoji" aria-hidden="true">' + (mistakes ? '🔁' : '🏆') + '</div>' +
-    '<h2>' + (mistakes ? mistakes + ' mistake' + (mistakes === 1 ? '' : 's') : 'Perfect order!') + '</h2>' + (best ? '<p class="hint">New personal best!</p>' : '') + '</section>' +
-    '<section class="panel"><h2>The full routine</h2><ol class="done-steps">' + seq.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-    '<div class="hook"><span>🧠 Memory hook</span>' + esc(r.hook) + '</div><p class="src">' + esc(seq.source) + '</p></section>' +
-    '<nav class="actions"><button type="button" class="btn primary" id="again">Try again</button><a class="btn" href="#/order">Other routines</a></nav>';
+    '<h2>' + esc(mistakes ? mx(mistakes) : t('perfectOrder')) + '</h2>' + (best ? '<p class="hint">' + esc(t('newBest')) + '</p>' : '') + '</section>' +
+    '<section class="panel"><h2>' + esc(t('fullRoutine')) + '</h2><ol class="done-steps">' + ts.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+    '<div class="hook"><span>' + esc(t('memoryHook')) + '</span>' + esc(rc(r, 'hook')) + '</div><p class="src">' + esc(seq.source) + '</p></section>' +
+    '<nav class="actions"><button type="button" class="btn primary" id="again">' + esc(t('tryAgain')) + '</button><a class="btn" href="#/order">' + esc(t('otherRoutines')) + '</a></nav>';
   document.getElementById('again').onclick = function () { orderGame(seq.id); window.scrollTo(0, 0); };
 }
 
 // ---------- about ----------
 function about() {
   var count = function (st) { return RULES.filter(function (r) { return r.status === st; }).length; };
-  $app.innerHTML = header('Sources & accuracy') +
+  $app.innerHTML = header(t('sources')) +
     '<section class="panel prose">' +
-    '<p><b>Ryvo is a study aid, not the official test.</b> Questions are written from the law — they are not the DLTC’s question bank.</p>' +
-    '<p><b>' + count('verified') + ' of ' + RULES.length + '</b> rules are checked word-for-word against the primary source. ' + count('general') + ' are general vehicle knowledge with no legal text behind them. ' + count('review') + ' has conflicting official sources and is flagged on its card.</p>' +
-    '<h2>Sources</h2><ul>' +
+    '<p>' + t('aboutP1') + '</p>' +
+    '<p>' + t('aboutP2', { v: count('verified'), t: RULES.length, g: count('general'), r: count('review') }) + '</p>' +
+    '<h2>' + esc(t('sourcesH')) + '</h2><ul>' +
     '<li>National Road Traffic Act 93 of 1996</li><li>National Road Traffic Regulations, 2000</li>' +
     '<li>SADC Road Traffic Signs Manual, Vol 1 (May 2012) — the legal meaning of SA road signs, markings and signals</li>' +
     '<li>K53 practical driving test manual, light motor vehicles (Notice R.94 of 2006)</li><li>gov.za learner’s licence service page</li></ul>' +
-    '<p>The learner’s test format used for the mock (28 rules, 28 signs, 8 controls; pass ≈ 22, 23 and 6) is widely reported but not published in the law. Confirm with your DLTC.</p>' +
-    '<p>Your progress stays on this phone. No account. No data used after the first load.</p>' +
-    '<button type="button" class="btn" id="reset">Reset my progress</button></section>';
-  document.getElementById('reset').onclick = function () { if (window.confirm('Delete all progress on this phone?')) { P.reset(); location.hash = '#/'; } };
+    '<p>' + esc(t('aboutFormat')) + '</p>' +
+    '<p>' + esc(t('aboutPrivacy')) + '</p>' +
+    '<button type="button" class="btn" id="reset">' + esc(t('reset')) + '</button></section>';
+  document.getElementById('reset').onclick = function () { if (window.confirm(t('resetConfirm'))) { P.reset(); location.hash = '#/'; } };
 }
 
 render();
